@@ -1,0 +1,56 @@
+=== Decision tree (CART) on overlapping blobs ===
+train=225 test=75 features=x1, x2, noise (noise = pure noise)
+
+gini maxDepth=3 minSamplesLeaf=5: leaves=7 depth=3 trainAcc=0.8622 testAcc=0.7200
+test confusion matrix (rows=true, cols=pred):
+  [28, 12]
+  [9, 26]
+if x1 <= 0.4261  (n=225, counts=[110, 115], gini=0.4998, decrease=0.2370)
+  if x1 <= -0.4027  (n=140, counts=[106, 34], gini=0.3678, decrease=0.0867)
+    if x1 <= -0.6815  (n=80, counts=[75, 5], gini=0.1172, decrease=0.0148)
+      predict 0  (n=62, counts=[61, 1], gini=0.0317)
+    else
+      predict 0  (n=18, counts=[14, 4], gini=0.3457)
+  else
+    if noise <= 0.4099  (n=60, counts=[31, 29], gini=0.4994, decrease=0.0421)
+      predict 1  (n=39, counts=[16, 23], gini=0.4839)
+    else
+      predict 0  (n=21, counts=[15, 6], gini=0.4082)
+else
+  if noise <= -1.6612  (n=85, counts=[4, 81], gini=0.0897, decrease=0.0156)
+    predict 1  (n=5, counts=[2, 3], gini=0.4800)
+  else
+    if x1 <= 0.8501  (n=80, counts=[2, 78], gini=0.0488, decrease=0.0038)
+      predict 1  (n=20, counts=[2, 18], gini=0.1800)
+    else
+      predict 1  (n=60, counts=[0, 60], gini=0.0000)
+
+feature importances:
+  x1     0.9457
+  x2     0.0000
+  noise  0.0543
+
+entropy maxDepth=3 minSamplesLeaf=5: leaves=7 depth=3 trainAcc=0.8311 testAcc=0.7600
+test confusion matrix (rows=true, cols=pred):
+  [34, 6]
+  [12, 23]
+
+gini unpruned (full depth): leaves=33 depth=9 trainAcc=1.0000 testAcc=0.6933
+test confusion matrix (rows=true, cols=pred):
+  [29, 11]
+  [12, 23]
+cost-complexity pruning sweep (alpha = price per leaf):
+  alpha=0.000 leaves=33  depth=9   trainAcc=1.0000 testAcc=0.6933
+  alpha=0.001 leaves=33  depth=9   trainAcc=1.0000 testAcc=0.6933
+  alpha=0.003 leaves=24  depth=9   trainAcc=0.9778 testAcc=0.6933
+  alpha=0.010 leaves=7   depth=6   trainAcc=0.8978 testAcc=0.7333
+  alpha=0.030 leaves=2   depth=1   trainAcc=0.8311 testAcc=0.7600
+  alpha=0.100 leaves=2   depth=1   trainAcc=0.8311 testAcc=0.7600
+
+=== Decision tree on examples/sample.csv ===
+rows=12 features=temperature, humidity
+if temperature <= 25.0000  (n=12, counts=[6, 6], gini=0.5000, decrease=0.5000)
+  predict 0  (n=6, counts=[6, 0], gini=0.0000)
+else
+  predict 1  (n=6, counts=[0, 6], gini=0.0000)
+train accuracy = 1.0000
